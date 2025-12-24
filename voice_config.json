@@ -1,0 +1,122 @@
+{
+    "kor01": {
+        "AUDIO_PATH": "audio/kor/kor01.wav",
+        "TEMPLATE": "이것은 복고를 콘셉트로 예술 상품을 만드는 기획자들이 명심해야 할 명제며 이를 통해 새로운 리메이크의 재창조가 이루어져야 할 것이다.",
+        "RESULT_PATH": "audio/kor/m/output_01.wav",
+        "SEED_NUM": 124554
+    },
+    "kor02": {
+        "AUDIO_PATH": "audio/kor/kor02.wav",
+        "TEMPLATE": "대중문화 비평에서 기본은 대중문화에 관한 이론들을 정리해 놓은 문화 이론이다.",
+        "RESULT_PATH": "audio/kor/m/output_02.wav",
+        "SEED_NUM": 124554
+    },
+    "kor03": {
+        "AUDIO_PATH": "audio/kor/kor03.wav",
+        "TEMPLATE": "공황기였던 당시, 관객들은 같은 돈을 내고 더 많은 것을 원했기 때문에 동시 상영관이 생겼다.",
+        "RESULT_PATH": "audio/kor/m/output_03.wav",
+        "SEED_NUM": 422554
+    },
+    "kor04": {
+        "AUDIO_PATH": "audio/kor/kor04.wav",
+        "TEMPLATE": "존은 월터가 말하는 순간 월터에게 화를 내며 잔에 든 물을 끼얹었다.",
+        "RESULT_PATH": "audio/kor/m/output_04.wav",
+        "SEED_NUM": 624554
+    },
+    "kor05": {
+        "AUDIO_PATH": "audio/kor/kor05.wav",
+        "TEMPLATE": "반면 내러티브는 상대적으로 주변부로 밀려났다.",
+        "RESULT_PATH": "audio/kor/f/output_01.wav",
+        "SEED_NUM": 15535
+    },
+    "kor06": {
+        "AUDIO_PATH": "audio/kor/kor06.wav",
+        "TEMPLATE": "이 뮤직비디오는 데이비드 보위와 데이비드 말레가 공동으로 연출했으며 과도한 노출로 인해 명암이 반전되는 솔라리제이션 기법이 광범하게 사용되었다.",
+        "RESULT_PATH": "audio/kor/f/output_02.wav",
+        "SEED_NUM": 32554
+    },
+    "kor07": {
+        "AUDIO_PATH": "audio/kor/kor07.wav",
+        "TEMPLATE": "이 뮤직비디오는 밥 딜런의 서브테러니언 홈시크 블루스의 영향을 받았다고 전해진다.",
+        "RESULT_PATH": "audio/kor/f/output_03.wav",
+        "SEED_NUM": 424554
+    },
+    "kor08": {
+        "AUDIO_PATH": "audio/kor/kor08.wav",
+        "TEMPLATE": "중매인이 이생의 부모에게 이생과 최씨의 일을 알렸다.",
+        "RESULT_PATH": "audio/kor/f/output_04.wav",
+        "SEED_NUM": 32554
+    },
+    "eng01": {
+        "AUDIO_PATH": "audio/eng/eng01.wav",
+        "TEMPLATE": "Do you really think that because everyone only says good things that's what they're thinking?",
+        "RESULT_PATH": "audio/eng/m/output_01.wav",
+        "SEED_NUM": 24432
+    },
+    "eng02": {
+        "AUDIO_PATH": "audio/eng/eng02.wav",
+        "TEMPLATE": "The golden bell was attacking the monster inside the monster's stomach.",
+        "RESULT_PATH": "audio/eng/m/output_02.wav",
+        "SEED_NUM": 443432
+    },
+    "eng03": {
+        "AUDIO_PATH": "audio/eng/eng03.wav",
+        "TEMPLATE": "Nowadays, movie-like music videos are common and you may not feel anything new about them, but back then, most of the music videos were lip syncing the songs.",
+        "RESULT_PATH": "audio/eng/m/output_03.wav",
+        "SEED_NUM": 443432
+    },
+    "eng04": {
+        "AUDIO_PATH": "audio/eng/eng04.wav",
+        "TEMPLATE": "Dogs are sitting by the door.",
+        "RESULT_PATH": "audio/eng/m/output_04.wav",
+        "SEED_NUM": 24432
+    },
+    "jp01": {
+        "AUDIO_PATH": "audio/jp/jp01.wav",
+        "TEMPLATE": "この事実に注目したアップルは、アイチューンズ・ストアで高画質ミュージックビデオを販売する戦略を実施した。",
+        "RESULT_PATH": "audio/jp/m/output_01.wav",
+        "SEED_NUM": 24432
+    },
+    "jp02": {
+        "AUDIO_PATH": "audio/jp/jp02.wav",
+        "TEMPLATE": "建築的な統一にもたらされることによって科学的となるのである。",
+        "RESULT_PATH": "audio/jp/f/output_01.wav",
+        "SEED_NUM": 443432
+    },
+    "jp03": {
+        "AUDIO_PATH": "audio/jp/jp03.wav",
+        "TEMPLATE": "不況が予見される時点で、古いものから精神的な癒しを求めようとするレトロ性向の尖兵の役割をリメイク曲が担当している。",
+        "RESULT_PATH": "audio/jp/f/output_02.wav",
+        "SEED_NUM": 443432
+    },
+    "jp04": {
+        "AUDIO_PATH": "audio/jp/jp04.wav",
+        "TEMPLATE": "タイムコードの4分割画面のように、時間的モンタージュを越える新しい物語を生み出す。",
+        "RESULT_PATH": "audio/jp/f/output_03.wav",
+        "SEED_NUM": 13432
+    },
+    "chi02": {
+        "AUDIO_PATH": "audio/chi/chi02.wav",
+        "TEMPLATE": "啊，事情怎么这么多啊，明天又要开会了啊，做不完啊，说了你又不听，听又不懂，懂又不做，做又做错，错又不认，认又不改，改又不服，不服又不说，你说叫我怎么办",
+        "RESULT_PATH": "audio/chi/m/output_02.wav",
+        "SEED_NUM": 443432
+    },
+    "chi03": {
+        "AUDIO_PATH": "audio/chi/chi03.wav",
+        "TEMPLATE": "周日被我射熄火了，所以今天是周一。",
+        "RESULT_PATH": "audio/chi/m/output_03.wav",
+        "SEED_NUM": 443432
+    },
+    "chi06": {
+        "AUDIO_PATH": "audio/chi/chi06.wav",
+        "TEMPLATE": "今夜的月光如此清亮，不做些什么真是浪费。随我一同去月下漫步吧，不许拒绝。",
+        "RESULT_PATH": "audio/chi/f/output_06.wav",
+        "SEED_NUM": 13432
+    },
+    "chi07": {
+        "AUDIO_PATH": "audio/chi/chi07.wav",
+        "TEMPLATE": "能和大家在一起，我好开心啊。",
+        "RESULT_PATH": "audio/chi/f/output_07.wav",
+        "SEED_NUM": 24432
+    }
+}

@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosyVoice3 데모</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #1f2940;
+            --bg-input: #2a3550;
+            --accent-primary: #e94560;
+            --accent-secondary: #0f3460;
+            --accent-glow: #e9456033;
+            --text-primary: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --text-muted: #6a6a8a;
+            --border-color: #2a3a5a;
+            --success: #4ade80;
+            --warning: #fbbf24;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), #ff6b8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mode Tabs */
+        .mode-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: var(--bg-card);
+            padding: 0.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            z-index: 100;
+        }
+
+        .mode-tab {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            position: relative;
+            z-index: 10;
+        }
+
+        .mode-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-input);
+        }
+
+        .mode-tab.active {
+            background: linear-gradient(135deg, var(--accent-primary), #ff6b8a);
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 8px 32px rgba(233, 69, 96, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title .icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--accent-primary), #ff6b8a);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-input);
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent-primary);
+            background: rgba(233, 69, 96, 0.05);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(233, 69, 96, 0.1);
+        }
+
+        .file-upload input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-upload-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .file-upload-text strong {
+            color: var(--accent-primary);
+        }
+
+        .file-name {
+            margin-top: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--success);
+            display: none;
+        }
+
+        .file-name.show {
+            display: block;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), #ff6b8a);
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Tag Buttons for Fine-grained Control */
+        .tag-group {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: var(--bg-input);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tag-group-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 10;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .tag-btn:hover {
+            border-color: var(--accent-primary);
+            background: rgba(233, 69, 96, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .tag-btn:active {
+            transform: translateY(0);
+            background: rgba(233, 69, 96, 0.2);
+        }
+
+        /* Audio Player */
+        .audio-player {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-input);
+            border-radius: 12px;
+            display: none;
+        }
+
+        .audio-player.show {
+            display: block;
+        }
+
+        .audio-player audio {
+            width: 100%;
+            height: 40px;
+        }
+
+        /* Response Time Display */
+        .response-time {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.1), rgba(74, 222, 128, 0.05));
+            border: 1px solid var(--success);
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .response-time .icon {
+            font-size: 1.2rem;
+        }
+
+        .response-time .label {
+            color: var(--text-secondary);
+        }
+
+        .response-time .value {
+            font-weight: 700;
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+
+        .response-time .unit {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Mode Description */
+        .mode-description {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(15, 52, 96, 0.2));
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mode-description h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--accent-primary);
+        }
+
+        .mode-description p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .mode-description ul {
+            margin-top: 0.5rem;
+            padding-left: 1.25rem;
+        }
+
+        .mode-description li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .mode-description code {
+            background: var(--bg-input);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--warning);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            border-color: var(--accent-primary);
+        }
+
+        .toast.success {
+            border-color: var(--success);
+        }
+
+        /* Section visibility */
+        .mode-section {
+            display: none;
+        }
+
+        .mode-section.active {
+            display: block;
+        }
+
+        /* Hint text */
+        .hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Status indicator */
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎤 CosyVoice3 데모</h1>
+            <p>알리바바 통이랩에서 개발한 고품질 음성 합성 모델</p>
+        </header>
+
+        <!-- Mode Tabs -->
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="zero_shot">🎯 제로샷 복제</button>
+            <button class="mode-tab" data-mode="cross_lingual">🎛️ 세밀한 제어</button>
+            <button class="mode-tab" data-mode="instruct">💬 자연어 명령</button>
+        </div>
+
+        <!-- Zero Shot Mode -->
+        <div id="zero_shot" class="mode-section active">
+            <div class="mode-description">
+                <h3>🎯 제로샷 음성 복제</h3>
+                <p>3초 정도의 음성 샘플만으로 어떤 목소리든 복제할 수 있습니다. 프롬프트 음성과 해당 텍스트를 제공하면, 그 목소리로 새로운 텍스트를 읽어줍니다.</p>
+            </div>
+            
+            <div class="main-content">
+                <div class="card">
+                    <div class="card-title"><span class="icon">📝</span> 입력 설정</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">합성할 텍스트</label>
+                        <textarea class="form-textarea" id="zs_tts_text" placeholder="음성으로 변환할 텍스트를 입력하세요...">안녕하세요. CosyVoice3 음성 합성 데모입니다. 이 문장은 업로드한 음성을 복제하여 생성됩니다.</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">프롬프트 텍스트 (음성 파일의 내용)</label>
+                        <textarea class="form-textarea" id="zs_prompt_text" placeholder="업로드한 음성 파일에서 말하는 내용을 정확히 입력하세요...">대중문화 비평에서 기본은 대중문화에 관한 이론들을 정리해 놓은 문화 이론이다.</textarea>
+                        <p class="hint">💡 프롬프트 음성의 내용과 정확히 일치해야 합니다</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title"><span class="icon">🎵</span> 프롬프트 음성</div>
+                    
+                    <div class="form-group">
+                        <div class="file-upload" id="zs_file_upload">
+                            <input type="file" id="zs_prompt_wav" accept="audio/*">
+                            <div class="file-upload-icon">📁</div>
+                            <p class="file-upload-text">
+                                <strong>클릭</strong>하거나 파일을 드래그하세요<br>
+                                WAV, MP3 파일 지원 (권장: 3~10초)
+                            </p>
+                            <div class="file-name" id="zs_file_name"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">🎲 랜덤 시드 (결과 재현용)</label>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <input type="number" class="form-input" id="zs_seed" value="0" min="0" max="99999999" style="flex: 1;">
+                            <button type="button" class="tag-btn" onclick="document.getElementById('zs_seed').value = Math.floor(Math.random() * 99999999)" title="랜덤 시드 생성">
+                                🎲 랜덤
+                            </button>
+                        </div>
+                        <p class="hint">💡 0 = 매번 다른 결과, 특정 숫자 = 동일한 결과 재현</p>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full" id="zs_submit" onclick="submitZeroShot()">
+                        <span>🔊 음성 생성</span>
+                    </button>
+                    
+                    <div class="audio-player" id="zs_audio_player">
+                        <audio id="zs_audio" controls></audio>
+                        <div class="response-time" id="zs_response_time">
+                            <span class="icon">⚡</span>
+                            <span class="label">TTFB (첫 응답):</span>
+                            <span class="value" id="zs_time_value">0.00</span>
+                            <span class="unit">초</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cross Lingual Mode -->
+        <div id="cross_lingual" class="mode-section">
+            <div class="mode-description">
+                <h3>🎛️ 세밀한 제어 모드</h3>
+                <p>특수 태그를 사용하여 음성을 세밀하게 제어할 수 있습니다. 아래 버튼을 클릭하면 태그가 자동 삽입됩니다.</p>
+            </div>
+            
+            <div class="main-content">
+                <div class="card">
+                    <div class="card-title"><span class="icon">📝</span> 입력 설정</div>
+                    
+                    <!-- 태그 삽입 버튼 그룹 -->
+                    <div class="form-group">
+                        <label class="form-label">🏷️ 제어 태그 (클릭하여 삽입)</label>
+                        
+                        <!-- 호흡/소리 태그 -->
+                        <div class="tag-group">
+                            <span class="tag-group-label">호흡/소리</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[breath]')" title="호흡/숨소리">
+                                    💨 [breath]
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[quick_breath]')" title="빠른 호흡">
+                                    💨 [quick_breath]
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[sigh]')" title="한숨">
+                                    😮‍💨 [sigh]
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[cough]')" title="기침">
+                                    🤧 [cough]
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 감정 태그 -->
+                        <div class="tag-group">
+                            <span class="tag-group-label">감정 표현</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[laughter]')" title="웃음">
+                                    😂 [laughter]
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertLaughterWrap('cl_tts_text')" title="웃으면서 말하기">
+                                    🤣 &lt;laughter&gt;...&lt;/laughter&gt;
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[mn]')" title="음... 생각">
+                                    🤔 [mn]
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[hissing]')" title="쉬익 소리">
+                                    😬 [hissing]
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 강조/효과 태그 -->
+                        <div class="tag-group">
+                            <span class="tag-group-label">강조/효과</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="insertStrongWrap('cl_tts_text')" title="단어 강조">
+                                    💪 &lt;strong&gt;...&lt;/strong&gt;
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[noise]')" title="배경 노이즈">
+                                    🔊 [noise]
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[lipsmack]')" title="입 다시기">
+                                    👄 [lipsmack]
+                                </button>
+                                <button type="button" class="tag-btn" onclick="insertTag('cl_tts_text', '[vocalized-noise]')" title="발성 노이즈">
+                                    🗣️ [vocalized-noise]
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">합성할 텍스트 (태그 사용 가능)</label>
+                        <textarea class="form-textarea" id="cl_tts_text" placeholder="[breath] 태그 등을 포함하여 입력하세요...">[breath]안녕하세요.[breath] 저는 CosyVoice3 입니다.[laughter] 이렇게 웃음도 넣을 수 있어요.[sigh] 한숨도 쉴 수 있죠.</textarea>
+                        <p class="hint">💡 텍스트 선택 후 강조/웃음 버튼을 클릭하면 선택된 텍스트가 태그로 감싸집니다</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title"><span class="icon">🎵</span> 프롬프트 음성</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">프롬프트 텍스트 (음성 파일의 내용) <span style="color: var(--success);">⭐ 권장</span></label>
+                        <textarea class="form-textarea" id="cl_prompt_text" placeholder="업로드한 음성 파일에서 말하는 내용을 입력하세요... (한국어 발음 유지에 필수!)">대중문화 비평에서 기본은 대중문화에 관한 이론들을 정리해 놓은 문화 이론이다.</textarea>
+                        <p class="hint">💡 <strong>한국어 발음을 유지하려면 프롬프트 텍스트를 반드시 입력하세요!</strong> 비어있으면 외국인 발음이 될 수 있습니다.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="file-upload" id="cl_file_upload">
+                            <input type="file" id="cl_prompt_wav" accept="audio/*">
+                            <div class="file-upload-icon">📁</div>
+                            <p class="file-upload-text">
+                                <strong>클릭</strong>하거나 파일을 드래그하세요<br>
+                                WAV, MP3 파일 지원
+                            </p>
+                            <div class="file-name" id="cl_file_name"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">🎲 랜덤 시드 (결과 재현용)</label>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <input type="number" class="form-input" id="cl_seed" value="0" min="0" max="99999999" style="flex: 1;">
+                            <button type="button" class="tag-btn" onclick="document.getElementById('cl_seed').value = Math.floor(Math.random() * 99999999)" title="랜덤 시드 생성">
+                                🎲 랜덤
+                            </button>
+                        </div>
+                        <p class="hint">💡 0 = 매번 다른 결과, 특정 숫자 = 동일한 결과 재현</p>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full" id="cl_submit" onclick="submitCrossLingual()">
+                        <span>🔊 음성 생성</span>
+                    </button>
+                    
+                    <div class="audio-player" id="cl_audio_player">
+                        <audio id="cl_audio" controls></audio>
+                        <div class="response-time" id="cl_response_time">
+                            <span class="icon">⚡</span>
+                            <span class="label">TTFB (첫 응답):</span>
+                            <span class="value" id="cl_time_value">0.00</span>
+                            <span class="unit">초</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instruct Mode -->
+        <div id="instruct" class="mode-section">
+            <div class="mode-description">
+                <h3>💬 자연어 명령 모드</h3>
+                <p>자연어로 음성 스타일을 지정할 수 있습니다. 아래 프리셋을 클릭하거나 직접 명령어를 입력하세요.</p>
+                <p style="color: var(--success); font-weight: bold;">✅ 9개 언어 지원: 한국어, 중국어, 영어, 일본어, 광동어, 독일어, 스페인어, 프랑스어, 이탈리아어</p>
+            </div>
+            
+            <div class="main-content">
+                <div class="card">
+                    <div class="card-title"><span class="icon">📝</span> 입력 설정</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">합성할 텍스트</label>
+                        <textarea class="form-textarea" id="inst_tts_text" placeholder="음성으로 변환할 텍스트를 입력하세요...">안녕하세요. 오늘 날씨가 정말 좋네요. 기분이 너무 좋습니다.</textarea>
+                    </div>
+                    
+                    <!-- 자연어 명령 프리셋 -->
+                    <div class="form-group">
+                        <label class="form-label">🎯 명령어 프리셋 (클릭하여 적용)</label>
+                        
+                        <!-- 감정 프리셋 -->
+                        <div class="tag-group">
+                            <span class="tag-group-label">😊 감정</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="setInstruct('请非常开心地说一句话')">
+                                    😄 기쁨
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请非常伤心地说一句话')">
+                                    😢 슬픔
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请非常生气地说一句话')">
+                                    😠 분노
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用惊讶的语气说')">
+                                    😲 놀람
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用害怕的语气说')">
+                                    😨 공포
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用撒娇的语气说')">
+                                    🥺 애교
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 속도 프리셋 -->
+                        <div class="tag-group">
+                            <span class="tag-group-label">⚡ 속도</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用尽可能快地语速说一句话')">
+                                    🏃 빠르게
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用尽可能慢地语速说一句话')">
+                                    🐢 느리게
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('你说话的语速是1.5')">
+                                    ⏩ 1.5배속
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('你说话的语速是0.7')">
+                                    ⏪ 0.7배속
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 볼륨 프리셋 -->
+                        <div class="tag-group">
+                            <span class="tag-group-label">🔊 볼륨</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="setInstruct('Please say a sentence as loudly as possible')">
+                                    📢 크게
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('Please say a sentence in a very soft voice')">
+                                    🤫 속삭임
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用耳语说')">
+                                    👂 귓속말
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 캐릭터 스타일 -->
+                        <div class="tag-group">
+                            <span class="tag-group-label">🎭 캐릭터/스타일</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用新闻播报员的风格说')">
+                                    📺 뉴스앵커
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('你可以尝试用机器人的方式解答吗？')">
+                                    🤖 로봇
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('我想体验一下小猪佩奇风格，可以吗？')">
+                                    🐷 페파피그
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用儿童的声音说')">
+                                    👶 아이
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用老人的声音说')">
+                                    👴 노인
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用有声读物朗读者的风格说')">
+                                    📖 오디오북
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 언어 설정 (중요!) -->
+                        <div class="tag-group" style="border: 2px solid var(--success); background: rgba(74, 222, 128, 0.1);">
+                            <span class="tag-group-label" style="color: var(--success);">🌍 언어 설정 (9개 언어 지원)</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用韩语说')" style="border-color: var(--success);">
+                                    🇰🇷 한국어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用中文说')">
+                                    🇨🇳 중국어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('Please speak in English')">
+                                    🇺🇸 영어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用日语说')">
+                                    🇯🇵 일본어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用粤语说')">
+                                    🇭🇰 광동어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用德语说')">
+                                    🇩🇪 독일어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用西班牙语说')">
+                                    🇪🇸 스페인어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用法语说')">
+                                    🇫🇷 프랑스어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用意大利语说')">
+                                    🇮🇹 이탈리아어
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 방언 프리셋 -->
+                        <div class="tag-group">
+                            <span class="tag-group-label">🗣️ 방언 (중국 지역)</span>
+                            <div class="tag-buttons">
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用广东话表达')">
+                                    🇭🇰 광동어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用四川话表达')">
+                                    🌶️ 사천방언
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用东北话表达')">
+                                    ❄️ 동북방언
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用上海话表达')">
+                                    🌃 상해어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用闽南话表达')">
+                                    🏝️ 민남어
+                                </button>
+                                <button type="button" class="tag-btn" onclick="setInstruct('请用河南话表达')">
+                                    🌾 하남방언
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">자연어 명령 (직접 입력 또는 위 버튼 클릭)</label>
+                        <input type="text" class="form-input" id="inst_instruct_text" placeholder="예: 请非常开心地说一句话" value="请非常开心地说一句话">
+                        <p class="hint">💡 중국어 명령이 가장 정확합니다. 위 버튼을 클릭하면 자동 입력됩니다.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title"><span class="icon">🎵</span> 프롬프트 음성</div>
+                    
+                    <div class="form-group">
+                        <div class="file-upload" id="inst_file_upload">
+                            <input type="file" id="inst_prompt_wav" accept="audio/*">
+                            <div class="file-upload-icon">📁</div>
+                            <p class="file-upload-text">
+                                <strong>클릭</strong>하거나 파일을 드래그하세요<br>
+                                WAV, MP3 파일 지원
+                            </p>
+                            <div class="file-name" id="inst_file_name"></div>
+                        </div>
+                        <p class="hint">💡 복제하려는 목소리의 음성 파일을 업로드하세요 (음성 특성만 사용됩니다)</p>
+                        <p class="hint" style="color: var(--success);">✅ <strong>프롬프트 텍스트는 필요 없습니다!</strong> 자연어 명령만으로 스타일이 제어됩니다.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">🎲 랜덤 시드 (결과 재현용)</label>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <input type="number" class="form-input" id="inst_seed" value="0" min="0" max="99999999" style="flex: 1;">
+                            <button type="button" class="tag-btn" onclick="document.getElementById('inst_seed').value = Math.floor(Math.random() * 99999999)" title="랜덤 시드 생성">
+                                🎲 랜덤
+                            </button>
+                        </div>
+                        <p class="hint">💡 0 = 매번 다른 결과, 특정 숫자 = 동일한 결과 재현</p>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full" id="inst_submit" onclick="submitInstruct()">
+                        <span>🔊 음성 생성</span>
+                    </button>
+                    
+                    <div class="audio-player" id="inst_audio_player">
+                        <audio id="inst_audio" controls></audio>
+                        <div class="response-time" id="inst_response_time">
+                            <span class="icon">⚡</span>
+                            <span class="label">TTFB (첫 응답):</span>
+                            <span class="value" id="inst_time_value">0.00</span>
+                            <span class="unit">초</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                Powered by <a href="https://github.com/FunAudioLLM/CosyVoice" target="_blank">CosyVoice3</a> | 
+                알리바바 통이랩 음성팀
+            </p>
+            <div class="status">
+                <span class="status-dot"></span>
+                <span>서버 연결됨</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ===== Toast 함수 (먼저 정의) =====
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            if (!toast) {
+                console.log('[Toast]', message);
+                return;
+            }
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ===== Tag Insertion Functions for Fine-grained Control =====
+        
+        // 커서 위치에 태그 삽입
+        function insertTag(textareaId, tag) {
+            console.log('[insertTag] called:', textareaId, tag);
+            const textarea = document.getElementById(textareaId);
+            if (!textarea) {
+                console.error('[insertTag] textarea not found:', textareaId);
+                return;
+            }
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            
+            textarea.value = text.substring(0, start) + tag + text.substring(end);
+            textarea.focus();
+            textarea.selectionStart = textarea.selectionEnd = start + tag.length;
+            
+            showToast(`"${tag}" 태그가 삽입되었습니다`, 'success');
+        }
+        
+        // 선택된 텍스트를 <strong> 태그로 감싸기
+        function insertStrongWrap(textareaId) {
+            console.log('[insertStrongWrap] called:', textareaId);
+            const textarea = document.getElementById(textareaId);
+            if (!textarea) {
+                console.error('[insertStrongWrap] textarea not found:', textareaId);
+                return;
+            }
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selectedText = text.substring(start, end);
+            
+            if (selectedText.length > 0) {
+                // 선택된 텍스트가 있으면 감싸기
+                const wrapped = '<strong>' + selectedText + '</strong>';
+                textarea.value = text.substring(0, start) + wrapped + text.substring(end);
+                textarea.focus();
+                textarea.selectionStart = start;
+                textarea.selectionEnd = start + wrapped.length;
+                showToast(`"${selectedText}" 텍스트가 강조되었습니다`, 'success');
+            } else {
+                // 선택된 텍스트가 없으면 빈 태그 삽입
+                const tag = '<strong></strong>';
+                textarea.value = text.substring(0, start) + tag + text.substring(end);
+                textarea.focus();
+                // 태그 사이에 커서 위치
+                textarea.selectionStart = textarea.selectionEnd = start + 8;
+                showToast('강조할 텍스트를 입력하세요', 'info');
+            }
+        }
+        
+        // 선택된 텍스트를 <laughter> 태그로 감싸기 (웃으면서 말하기)
+        function insertLaughterWrap(textareaId) {
+            console.log('[insertLaughterWrap] called:', textareaId);
+            const textarea = document.getElementById(textareaId);
+            if (!textarea) {
+                console.error('[insertLaughterWrap] textarea not found:', textareaId);
+                return;
+            }
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selectedText = text.substring(start, end);
+            
+            if (selectedText.length > 0) {
+                // 선택된 텍스트가 있으면 감싸기
+                const wrapped = '<laughter>' + selectedText + '</laughter>';
+                textarea.value = text.substring(0, start) + wrapped + text.substring(end);
+                textarea.focus();
+                textarea.selectionStart = start;
+                textarea.selectionEnd = start + wrapped.length;
+                showToast(`"${selectedText}" 웃으면서 말하기로 설정됨`, 'success');
+            } else {
+                // 선택된 텍스트가 없으면 빈 태그 삽입
+                const tag = '<laughter></laughter>';
+                textarea.value = text.substring(0, start) + tag + text.substring(end);
+                textarea.focus();
+                // 태그 사이에 커서 위치
+                textarea.selectionStart = textarea.selectionEnd = start + 10;
+                showToast('웃으면서 말할 텍스트를 입력하세요', 'info');
+            }
+        }
+        
+        // 자연어 명령 프리셋 설정
+        function setInstruct(command) {
+            console.log('[setInstruct] called:', command);
+            const input = document.getElementById('inst_instruct_text');
+            if (!input) {
+                console.error('[setInstruct] input not found: inst_instruct_text');
+                return;
+            }
+            // CosyVoice3 형식으로 자동 포맷팅
+            const formatted = 'You are a helpful assistant. ' + command + '<|endofprompt|>';
+            input.value = formatted;
+            input.focus();
+            
+            // 명령어 설명 매핑
+            const descriptions = {
+                // 언어 설정 (9개 언어)
+                '请用韩语说': '🇰🇷 한국어로',
+                '请用中文说': '🇨🇳 중국어로',
+                'Please speak in English': '🇺🇸 영어로',
+                '请用日语说': '🇯🇵 일본어로',
+                '请用粤语说': '🇭🇰 광동어로',
+                '请用德语说': '🇩🇪 독일어로',
+                '请用西班牙语说': '🇪🇸 스페인어로',
+                '请用法语说': '🇫🇷 프랑스어로',
+                '请用意大利语说': '🇮🇹 이탈리아어로',
+                // 감정
+                '请非常开心地说一句话': '기쁜 감정으로',
+                '请非常伤心地说一句话': '슬픈 감정으로',
+                '请非常生气地说一句话': '화난 감정으로',
+                '请用惊讶的语气说': '놀란 어조로',
+                '请用害怕的语气说': '두려운 어조로',
+                '请用撒娇的语气说': '애교 부리는 어조로',
+                // 속도
+                '请用尽可能快地语速说一句话': '매우 빠르게',
+                '请用尽可能慢地语速说一句话': '매우 느리게',
+                '你说话的语速是1.5': '1.5배속으로',
+                '你说话的语速是0.7': '0.7배속으로',
+                // 볼륨
+                'Please say a sentence as loudly as possible': '크게',
+                'Please say a sentence in a very soft voice': '속삭이듯이',
+                '请用耳语说': '귓속말로',
+                // 캐릭터
+                '请用新闻播报员的风格说': '뉴스 앵커 스타일로',
+                '你可以尝试用机器人的方式解答吗？': '로봇 스타일로',
+                '我想体验一下小猪佩奇风格，可以吗？': '페파피그 스타일로',
+                '请用儿童的声音说': '아이 목소리로',
+                '请用老人的声音说': '노인 목소리로',
+                '请用有声读物朗读者的风格说': '오디오북 스타일로',
+                // 방언
+                '请用广东话表达': '광동어로',
+                '请用四川话表达': '사천 방언으로',
+                '请用东北话表达': '동북 방언으로',
+                '请用上海话表达': '상해어로',
+                '请用闽南话表达': '민남어로',
+                '请用河南话表达': '하남 방언으로'
+            };
+            
+            const desc = descriptions[command] || command;
+            showToast(`"${desc}" 명령이 설정되었습니다`, 'success');
+        }
+
+        // ===== Tab switching =====
+        document.querySelectorAll('.mode-tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                console.log('[Tab Click]', tab.dataset.mode);
+                
+                // Update tabs
+                document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Update sections
+                const mode = tab.dataset.mode;
+                document.querySelectorAll('.mode-section').forEach(s => s.classList.remove('active'));
+                const section = document.getElementById(mode);
+                if (section) {
+                    section.classList.add('active');
+                    console.log('[Tab Switch] Activated:', mode);
+                } else {
+                    console.error('[Tab Switch] Section not found:', mode);
+                }
+            });
+        });
+        
+        console.log('[Init] Tabs initialized:', document.querySelectorAll('.mode-tab').length);
+
+        // File upload handlers
+        function setupFileUpload(uploadId, inputId, fileNameId) {
+            const upload = document.getElementById(uploadId);
+            const input = document.getElementById(inputId);
+            const fileName = document.getElementById(fileNameId);
+
+            upload.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                upload.classList.add('dragover');
+            });
+
+            upload.addEventListener('dragleave', () => {
+                upload.classList.remove('dragover');
+            });
+
+            upload.addEventListener('drop', (e) => {
+                e.preventDefault();
+                upload.classList.remove('dragover');
+                if (e.dataTransfer.files.length) {
+                    input.files = e.dataTransfer.files;
+                    updateFileName(input, fileName);
+                }
+            });
+
+            input.addEventListener('change', () => {
+                updateFileName(input, fileName);
+            });
+        }
+
+        // 오디오 파일 검증
+        function isValidAudioFile(file) {
+            const validExtensions = ['.wav', '.mp3', '.flac', '.ogg', '.m4a', '.aac'];
+            const validTypes = ['audio/wav', 'audio/mpeg', 'audio/mp3', 'audio/flac', 'audio/ogg', 'audio/m4a', 'audio/aac', 'audio/x-wav'];
+            
+            const fileName = file.name.toLowerCase();
+            const hasValidExt = validExtensions.some(ext => fileName.endsWith(ext));
+            const hasValidType = validTypes.includes(file.type) || file.type.startsWith('audio/');
+            
+            return hasValidExt || hasValidType;
+        }
+        
+        function updateFileName(input, fileNameEl) {
+            if (input.files.length) {
+                const file = input.files[0];
+                if (!isValidAudioFile(file)) {
+                    fileNameEl.textContent = '❌ ' + file.name + ' (오디오 파일이 아닙니다!)';
+                    fileNameEl.style.color = '#ef4444';
+                    fileNameEl.classList.add('show');
+                    showToast('⚠️ WAV, MP3 등 오디오 파일만 업로드 가능합니다!', 'error');
+                    input.value = '';  // 파일 선택 취소
+                    return;
+                }
+                fileNameEl.textContent = '✅ ' + file.name;
+                fileNameEl.style.color = '';
+                fileNameEl.classList.add('show');
+            } else {
+                fileNameEl.classList.remove('show');
+            }
+        }
+
+        // Setup all file uploads
+        setupFileUpload('zs_file_upload', 'zs_prompt_wav', 'zs_file_name');
+        setupFileUpload('cl_file_upload', 'cl_prompt_wav', 'cl_file_name');
+        setupFileUpload('inst_file_upload', 'inst_prompt_wav', 'inst_file_name');
+
+        // Set button loading state
+        function setLoading(buttonId, loading) {
+            const btn = document.getElementById(buttonId);
+            if (loading) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner"></span> 생성 중...';
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = '<span>🔊 음성 생성</span>';
+            }
+        }
+
+        // Web Audio API 스트리밍 재생 클래스
+        class StreamingAudioPlayer {
+            constructor() {
+                this.audioContext = null;
+                this.nextStartTime = 0;
+                this.isPlaying = false;
+                this.sampleRate = 22050;
+                this.scheduledSources = [];
+            }
+            
+            async init() {
+                if (!this.audioContext) {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.audioContext.state === 'suspended') {
+                    await this.audioContext.resume();
+                }
+                this.nextStartTime = this.audioContext.currentTime;
+                this.isPlaying = true;
+                this.scheduledSources = [];
+            }
+            
+            // PCM int16 데이터를 재생 큐에 추가
+            scheduleChunk(pcmData) {
+                if (!this.isPlaying) return;
+                
+                // Int16 -> Float32 변환
+                const int16Array = new Int16Array(pcmData.buffer, pcmData.byteOffset, pcmData.byteLength / 2);
+                const float32Array = new Float32Array(int16Array.length);
+                for (let i = 0; i < int16Array.length; i++) {
+                    float32Array[i] = int16Array[i] / 32768.0;
+                }
+                
+                // AudioBuffer 생성
+                const audioBuffer = this.audioContext.createBuffer(1, float32Array.length, this.sampleRate);
+                audioBuffer.getChannelData(0).set(float32Array);
+                
+                // BufferSource 생성 및 연결
+                const source = this.audioContext.createBufferSource();
+                source.buffer = audioBuffer;
+                source.connect(this.audioContext.destination);
+                
+                // 이전 청크 바로 다음에 재생되도록 스케줄링
+                const startTime = Math.max(this.nextStartTime, this.audioContext.currentTime);
+                source.start(startTime);
+                this.nextStartTime = startTime + audioBuffer.duration;
+                
+                this.scheduledSources.push(source);
+            }
+            
+            stop() {
+                this.isPlaying = false;
+                this.scheduledSources.forEach(source => {
+                    try { source.stop(); } catch(e) {}
+                });
+                this.scheduledSources = [];
+            }
+        }
+        
+        // 전역 스트리밍 플레이어
+        let streamingPlayer = new StreamingAudioPlayer();
+        
+        // 스트리밍 API 호출 함수
+        async function streamingFetch(url, formData, audioId, playerId, timeValueId, buttonId) {
+            const startTime = performance.now();
+            let ttfb = null;
+            let totalChunks = 0;
+            
+            setLoading(buttonId, true);
+            document.getElementById(playerId).classList.add('show');
+            
+            // 스트리밍 모드 활성화
+            formData.append('stream', 'true');
+            
+            // 이전 재생 중지 및 새 플레이어 초기화
+            streamingPlayer.stop();
+            streamingPlayer = new StreamingAudioPlayer();
+            await streamingPlayer.init();
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || '음성 생성 실패');
+                }
+                
+                const reader = response.body.getReader();
+                let isFirstChunk = true;
+                let leftoverBytes = new Uint8Array(0);
+                
+                while (true) {
+                    const { done, value } = await reader.read();
+                    
+                    if (done) break;
+                    
+                    let pcmData = value;
+                    
+                    // 첫 번째 청크: 샘플레이트 추출 (첫 4바이트)
+                    if (isFirstChunk) {
+                        ttfb = ((performance.now() - startTime) / 1000).toFixed(2);
+                        document.getElementById(timeValueId).textContent = ttfb;
+                        
+                        // 샘플레이트 읽기 (little-endian 4바이트)
+                        const sampleRateView = new DataView(value.buffer, value.byteOffset, 4);
+                        streamingPlayer.sampleRate = sampleRateView.getUint32(0, true);
+                        console.log(`[Stream] Sample rate: ${streamingPlayer.sampleRate}, TTFB: ${ttfb}s`);
+                        
+                        // 샘플레이트 이후의 PCM 데이터
+                        pcmData = value.slice(4);
+                        isFirstChunk = false;
+                        
+                        showToast(`⚡ 첫 응답: ${ttfb}초 - 재생 시작!`, 'success');
+                    }
+                    
+                    // 이전에 남은 바이트와 합치기 (2바이트 정렬 필요)
+                    if (leftoverBytes.length > 0) {
+                        const combined = new Uint8Array(leftoverBytes.length + pcmData.length);
+                        combined.set(leftoverBytes);
+                        combined.set(pcmData, leftoverBytes.length);
+                        pcmData = combined;
+                    }
+                    
+                    // 2바이트 정렬 (int16)
+                    const alignedLength = Math.floor(pcmData.length / 2) * 2;
+                    leftoverBytes = pcmData.slice(alignedLength);
+                    pcmData = pcmData.slice(0, alignedLength);
+                    
+                    if (pcmData.length > 0) {
+                        streamingPlayer.scheduleChunk(pcmData);
+                        totalChunks++;
+                    }
+                }
+                
+                const totalTime = ((performance.now() - startTime) / 1000).toFixed(2);
+                console.log(`[Stream] Complete! Chunks: ${totalChunks}, Total: ${totalTime}s`);
+                showToast(`🎵 완료! (TTFB: ${ttfb}초, 전체: ${totalTime}초)`, 'success');
+                
+            } catch (error) {
+                console.error('[Stream] Error:', error);
+                showToast(error.message, 'error');
+                streamingPlayer.stop();
+            } finally {
+                setLoading(buttonId, false);
+            }
+        }
+        
+        // API calls
+        async function submitZeroShot() {
+            const ttsText = document.getElementById('zs_tts_text').value;
+            const promptText = document.getElementById('zs_prompt_text').value;
+            const promptWav = document.getElementById('zs_prompt_wav').files[0];
+            const seed = parseInt(document.getElementById('zs_seed').value) || 0;
+
+            if (!ttsText || !promptText || !promptWav) {
+                showToast('모든 필드를 입력해주세요', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('tts_text', ttsText);
+            formData.append('prompt_text', promptText);
+            formData.append('prompt_wav', promptWav);
+            formData.append('seed', seed);
+
+            await streamingFetch(
+                '/api/zero_shot',
+                formData,
+                'zs_audio',
+                'zs_audio_player',
+                'zs_time_value',
+                'zs_submit'
+            );
+        }
+
+        async function submitCrossLingual() {
+            const ttsText = document.getElementById('cl_tts_text').value;
+            const promptText = document.getElementById('cl_prompt_text').value;
+            const promptWav = document.getElementById('cl_prompt_wav').files[0];
+            const seed = parseInt(document.getElementById('cl_seed').value) || 0;
+
+            if (!ttsText || !promptWav) {
+                showToast('합성할 텍스트와 프롬프트 음성을 입력해주세요', 'error');
+                return;
+            }
+            
+            // 프롬프트 텍스트 없으면 경고
+            if (!promptText || !promptText.trim()) {
+                showToast('⚠️ 프롬프트 텍스트 없이 진행합니다. 한국어 발음이 부자연스러울 수 있습니다.', 'warning');
+            }
+
+            const formData = new FormData();
+            formData.append('tts_text', ttsText);
+            formData.append('prompt_text', promptText || '');
+            formData.append('prompt_wav', promptWav);
+            formData.append('seed', seed);
+
+            await streamingFetch(
+                '/api/cross_lingual',
+                formData,
+                'cl_audio',
+                'cl_audio_player',
+                'cl_time_value',
+                'cl_submit'
+            );
+        }
+
+        async function submitInstruct() {
+            const ttsText = document.getElementById('inst_tts_text').value;
+            const instructText = document.getElementById('inst_instruct_text').value;
+            const promptWav = document.getElementById('inst_prompt_wav').files[0];
+            const seed = parseInt(document.getElementById('inst_seed').value) || 0;
+
+            if (!ttsText || !instructText || !promptWav) {
+                showToast('모든 필드를 입력해주세요', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('tts_text', ttsText);
+            formData.append('instruct_text', instructText);
+            formData.append('prompt_wav', promptWav);
+            formData.append('seed', seed);
+
+            await streamingFetch(
+                '/api/instruct',
+                formData,
+                'inst_audio',
+                'inst_audio_player',
+                'inst_time_value',
+                'inst_submit'
+            );
+        }
+    </script>
+</body>
+</html>
+

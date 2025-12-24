@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  cosyvoice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cosyvoice:latest
+    container_name: cosyvoice-server
+    
+    # GPU 지원 (NVIDIA Docker 필요)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
+    # 환경 변수
+    environment:
+      - PYTHONUNBUFFERED=1
+      - CUDA_VISIBLE_DEVICES=0
+      - PYTHONPATH=/workspace/CosyVoice:/workspace/CosyVoice/third_party/Matcha-TTS
+    
+    # 포트 매핑
+    ports:
+      - "50000:50000"
+    
+    # 볼륨 마운트
+    volumes:
+      # 모델 파일 (수정 시 자동 반영)
+      - ./pretrained_models:/workspace/CosyVoice/pretrained_models:ro
+      # 소스 코드 (개발 시 자동 반영)
+      - ./demo_server.py:/workspace/CosyVoice/demo_server.py:ro
+      - ./demo_static:/workspace/CosyVoice/demo_static:ro
+      - ./cosyvoice:/workspace/CosyVoice/cosyvoice:ro
+      # 임시 파일 (컨테이너 재시작 시 초기화)
+      - /tmp/cosyvoice:/tmp/cosyvoice
+    
+    # 재시작 정책
+    restart: unless-stopped
+    
+    # 네트워크 설정
+    networks:
+      - cosyvoice-network
+    
+    # 헬스체크
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:50000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    
+    # 로그 설정
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  cosyvoice-network:
+    driver: bridge
+
